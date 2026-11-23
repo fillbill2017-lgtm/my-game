@@ -68,6 +68,7 @@ button{font:inherit}
 .finish h1{font-size:clamp(28px,5vw,42px);margin:8px 0}
 .finish p{color:var(--muted);font-size:17px;line-height:1.5}
 .finish-star{font-size:48px;color:#e4b83d}
+.parent-report{margin:22px auto 0;max-width:720px;text-align:left;color:var(--muted)}.parent-report summary{cursor:pointer;font-weight:900;color:var(--ink);padding:10px}.parent-report ol{padding-left:24px}.parent-report li{margin:8px 0;line-height:1.4}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.scene-canvas{height:320px}.builder-panel{order:2}}
 @media(max-width:540px){.app{padding:10px}.topbar{margin-bottom:10px}.brand{font-size:20px}.brand-mark{width:36px;height:36px}.progress{font-size:12px;padding:8px 10px}.prompt{padding:16px 12px}.sentence{font-size:24px}.scene-panel,.builder-panel{padding:12px}.scene-canvas{height:270px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:66px}.piece{min-width:70px;flex-basis:70px}.panel-heading h2,.builder-panel h2{font-size:16px}.panel-heading span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -120,6 +121,7 @@ button{font:inherit}
     <div class="finish-star">★</div>
     <h1>Ты собрал все сцены!</h1>
     <p id="finishText">Ты внимательно читал предложения и собирал картинки по смыслу.</p>
+    <details class="parent-report"><summary>Отчёт для взрослого</summary><ol id="reportList"></ol><p>Результаты не отправляются и не сохраняются после закрытия страницы.</p></details>
     <button class="action-btn next-btn" id="restartBtn" type="button">Начать сначала</button>
   </div>
   <p class="footer-note">Здесь важно понять смысл предложения. Произносить ответ не нужно.</p>
@@ -455,6 +457,13 @@ function nextTask(){
     var done=completed.filter(Boolean).length;
     var tries=attempts.reduce(function(sum,n){return sum+(n||0)},0);
     document.getElementById('finishText').textContent='Собрано сцен: '+done+' из '+TASKS.length+'. Попыток проверки: '+tries+'. Ты внимательно читал и собирал сцены по смыслу.';
+    var reportList=document.getElementById('reportList');
+    reportList.innerHTML='';
+    TASKS.forEach(function(task,i){
+      var item=document.createElement('li');
+      item.textContent=task.sentence+' — проверок: '+(attempts[i]||0);
+      reportList.appendChild(item);
+    });
   }
 }
 function restart(){
