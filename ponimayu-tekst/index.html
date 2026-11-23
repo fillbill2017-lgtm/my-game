@@ -267,7 +267,7 @@ function sceneMarkup(animated){
   var place=chosen.place||'';
   var propBack=place==='box'?boxBackSvg():(place==='table'?tableSvg():'');
   var actorShift=place==='box'||place==='table'?120:0;
-  var actor=chosen.who?'<g transform="translate('+actorShift+' 0)">'+actorSvg(chosen.who,animated,chosen.action)+'</g>':' ';
+  var actor=chosen.who?'<g transform="translate('+actorShift+' 0)">'+actorSvg(chosen.who,animated,chosen.action)+'</g>':'';
   var object='';
   if(chosen.object){
     var color=chosen.color||'red';
