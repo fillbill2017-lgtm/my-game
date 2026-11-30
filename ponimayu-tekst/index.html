@@ -136,23 +136,23 @@ var TASKS = [
   {sentence:'Девочка кладёт маленький жёлтый мяч в коробку.',answer:{who:'girl',action:'put',size:'small',color:'yellow',object:'ball',place:'box'}},
   {sentence:'Мальчик кладёт маленький синий мяч в коробку.',answer:{who:'boy',action:'put',size:'small',color:'blue',object:'ball',place:'box'}},
   {sentence:'Девочка кладёт большой зелёный мяч в коробку.',answer:{who:'girl',action:'put',size:'big',color:'green',object:'ball',place:'box'}},
-  {sentence:'Мальчик кладёт большой жёлтый кубик в коробку.',answer:{who:'boy',action:'put',size:'big',color:'yellow',object:'cube',place:'box'}},
-  {sentence:'Девочка кладёт маленький красный кубик в коробку.',answer:{who:'girl',action:'put',size:'small',color:'red',object:'cube',place:'box'}},
   {sentence:'Мальчик держит большой синий мяч в руках.',answer:{who:'boy',action:'hold',size:'big',color:'blue',object:'ball',place:'hands'}},
   {sentence:'Девочка держит маленький зелёный мяч в руках.',answer:{who:'girl',action:'hold',size:'small',color:'green',object:'ball',place:'hands'}},
+  {sentence:'Мальчик держит маленький жёлтый мяч в руках.',answer:{who:'boy',action:'hold',size:'small',color:'yellow',object:'ball',place:'hands'}},
+  {sentence:'Девочка держит большой красный мяч в руках.',answer:{who:'girl',action:'hold',size:'big',color:'red',object:'ball',place:'hands'}},
   {sentence:'Мальчик кидает маленький красный мяч в коробку.',answer:{who:'boy',action:'throw',size:'small',color:'red',object:'ball',place:'box'}},
   {sentence:'Девочка кидает большой жёлтый мяч в коробку.',answer:{who:'girl',action:'throw',size:'big',color:'yellow',object:'ball',place:'box'}},
-  {sentence:'Мальчик ставит большую красную машину на стол.',answer:{who:'boy',action:'set',size:'big',color:'red',object:'car',place:'table'}},
-  {sentence:'Девочка ставит маленькую синюю машину на стол.',answer:{who:'girl',action:'set',size:'small',color:'blue',object:'car',place:'table'}}
+  {sentence:'Мальчик кидает большой зелёный мяч в коробку.',answer:{who:'boy',action:'throw',size:'big',color:'green',object:'ball',place:'box'}},
+  {sentence:'Девочка кидает маленький синий мяч в коробку.',answer:{who:'girl',action:'throw',size:'small',color:'blue',object:'ball',place:'box'}}
 ];
 
 var GROUPS = [
   {id:'who',title:'КТО?',options:[{id:'boy',label:'Мальчик'},{id:'girl',label:'Девочка'}]},
-  {id:'action',title:'ЧТО ДЕЛАЕТ?',options:[{id:'put',label:'Кладёт'},{id:'throw',label:'Кидает'},{id:'hold',label:'Держит'},{id:'set',label:'Ставит'}]},
+  {id:'action',title:'ЧТО ДЕЛАЕТ?',options:[{id:'put',label:'Кладёт'},{id:'throw',label:'Кидает'},{id:'hold',label:'Держит'}]},
   {id:'size',title:'КАКОЙ РАЗМЕР?',options:[{id:'big',label:'Большой'},{id:'small',label:'Маленький'}]},
   {id:'color',title:'КАКОГО ЦВЕТА?',options:[{id:'red',label:'Красный'},{id:'yellow',label:'Жёлтый'},{id:'blue',label:'Синий'},{id:'green',label:'Зелёный'}]},
-  {id:'object',title:'ЧТО?',options:[{id:'ball',label:'Мяч'},{id:'cube',label:'Кубик'},{id:'car',label:'Машина'}]},
-  {id:'place',title:'ГДЕ / КУДА?',options:[{id:'box',label:'В коробку'},{id:'hands',label:'В руках'},{id:'table',label:'На стол'}]}
+  {id:'object',title:'ЧТО?',options:[{id:'ball',label:'Мяч'}]},
+  {id:'place',title:'ГДЕ / КУДА?',options:[{id:'box',label:'В коробку'},{id:'hands',label:'В руках'}]}
 ];
 
 var COLORS = {red:'#e9574f',yellow:'#f4c84b',blue:'#4c91e8',green:'#49b77b'};
@@ -249,8 +249,7 @@ function tableSvg(){
   return '<g><path d="M350 245 H535 V266 H350Z" fill="#e2ae70" stroke="#704d31" stroke-width="4"/><path d="M367 266 V326 M518 266 V326" stroke="#98643b" stroke-width="15" stroke-linecap="round"/><path d="M360 326 H380 M507 326 H529" stroke="#704d31" stroke-width="5" stroke-linecap="round"/><path d="M360 250 H526" stroke="#f8ddb4" stroke-width="4" opacity=".7"/></g>';
 }
 function targetFor(place){
-  if(place==='box') return {x:444,y:270};
-  if(place==='table') return {x:440,y:224};
+  if(place==='box') return {x:441,y:250};
   if(place==='hands') return {x:240,y:205};
   return {x:350,y:270};
 }
@@ -269,7 +268,7 @@ function sceneMarkup(animated){
   var actorShift=place==='box'||place==='table'?120:0;
   var actor=chosen.who?'<g transform="translate('+actorShift+' 0)">'+actorSvg(chosen.who,animated,chosen.action)+'</g>':'';
   var object='';
-  if(chosen.object){
+  if(chosen.object && chosen.color && chosen.size && chosen.place && chosen.action){
     var color=chosen.color||'red';
     var size=chosen.size==='small'?.76:1.12;
     var target=targetFor(place);
@@ -313,8 +312,8 @@ function renderPieces(){
 }
 function renderScene(animated){
   document.getElementById('sceneSvg').innerHTML=sceneMarkup(!!animated);
-  var hasAny=Object.keys(chosen).some(function(k){return !!chosen[k]});
-  document.getElementById('sceneEmpty').hidden=hasAny;
+  var hasVisual=!!chosen.who||!!chosen.place;
+  document.getElementById('sceneEmpty').hidden=hasVisual;
 }
 function updateProgress(){
   document.getElementById('progress').textContent='Задание '+(taskIndex+1)+' из '+TASKS.length;
