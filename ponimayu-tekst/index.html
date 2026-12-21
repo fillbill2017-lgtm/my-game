@@ -410,7 +410,10 @@ function checkScene(){
   var answer=TASKS[taskIndex].answer;
   var correct=GROUPS.every(function(g){return chosen[g.id]===answer[g.id]});
   if(!correct){
-    setFeedback('Пока не совпало. Перечитай предложение и попробуй изменить элементы.','error');
+    var mismatches=GROUPS.filter(function(g){return chosen[g.id]!==answer[g.id];});
+    var labels=mismatches.map(function(g){return g.title.replace(/[?]/g,'').toLowerCase();});
+    var hint='Пока не совпало. Перечитай предложение и проверь: '+labels.join(', ')+'. Правильный ответ не показываю — попробуй сам.';
+    setFeedback(hint,'error');
     speak('Посмотри ещё раз.');
     return;
   }
